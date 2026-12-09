@@ -2,29 +2,29 @@ const express = require("express");
 
 const app = express();
 
-app.get("/user/:name/:age/:city", (req, res) => {
-  console.log(req.params);
-  res.send("User get successfully");
+app.use("/admin", (req, res, next) => {
+  console.log("admin authorization scope");
+  const token = "xyz";
+  const isAuthorized = token === "xyz";
+
+  if (!isAuthorized) {
+    res.status(404).send("Admin is not authorized!");
+  } else {
+    next();
+  }
 });
 
-app.get("/user/name", (req, res) => {
-  res.send("User name get successfully!");
+app.get("/user", (req, res, next) => {
+  res.send("All user sent!");
 });
 
-app.post("/user", (req, res) => {
-  res.send("Data store sucessgullys");
+app.get("/admin/getAllData", (req, res, next) => {
+  res.send("Admin All data sent!");
 });
-// app.use("/test",(req,res)=>{
-//     res.send('Hello World');
-// })
 
-// app.use("/hello", (req,res)=>{
-//     res.send('Hello from hello route');
-// })
-
-// app.use("/", (req,res)=>{
-//     res.send('Hello from root route');
-// })
+app.get("/admin/deleteAllData", (req, res, next) => {
+  res.send("All data deleted!");
+});
 
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
